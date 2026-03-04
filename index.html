@@ -32,8 +32,8 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(5,10,5,0.95),transparent);backdrop-filter:blur(10px);}
 .logo{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--green);}
 .logo span{color:var(--text);}
-nav ul{display:flex;gap:36px;list-style:none;}
-nav a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+nav ul{display:flex;gap:24px;list-style:none;}
+nav a{color:var(--muted);text-decoration:none;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;transition:color 0.2s;white-space:nowrap;}
 nav a:hover{color:var(--green);}
 .nav-cta{background:var(--green)!important;color:var(--black)!important;padding:8px 20px;border-radius:4px;font-weight:700!important;}
 section{position:relative;z-index:1;}
@@ -172,10 +172,28 @@ footer p{font-size:0.8rem;color:var(--muted);font-family:'Space Mono',monospace;
 .info-note{background:rgba(0,255,136,0.05);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:0.75rem;color:var(--muted);line-height:1.6;margin-top:10px;text-align:center;}
 .info-note strong{color:var(--green);}
 
-@media(max-width:600px){
+/* Hamburger button */
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;z-index:200;}
+.ham span{display:block;width:24px;height:2px;background:var(--green);border-radius:2px;transition:all 0.3s;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile/Tablet drawer */
+.nav-drawer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(5,10,5,0.98);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.nav-drawer.open{display:flex;}
+.nav-drawer a{color:#fff;text-decoration:none;font-size:1.4rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;}
+.nav-drawer a:hover{color:var(--green);}
+.nav-drawer .nav-cta{background:var(--green);color:var(--black)!important;padding:12px 32px;border-radius:6px;}
+.nav-drawer .gold-link{color:#ffd700!important;}
+
+@media(max-width:1100px){
   nav ul{display:none;}
+  .ham{display:flex;}
   nav{padding:16px 20px;}
-  #tracks,#pricing,#benefits,#how,#cta{padding:60px 16px;}
+}
+@media(max-width:600px){
+  #tracks,#pricing,#benefits,#how,#cta,#rewards{padding:60px 16px;}
   .stats-strip{gap:28px;padding:32px 16px;}
   footer{flex-direction:column;text-align:center;}
   .form-row{grid-template-columns:1fr;}
@@ -193,12 +211,28 @@ footer p{font-size:0.8rem;color:var(--muted);font-family:'Space Mono',monospace;
   <ul>
     <li><a href="#tracks">Tracks</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#rewards" style="color:#ffd700;">🏆 Win ₹5K</a></li>
+    <li><a href="#rewards" style="color:#ffd700;">&#127942; Win &#8377;5K</a></li>
     <li><a href="#benefits">Benefits</a></li>
     <li><a href="#how">How It Works</a></li>
     <li><a href="#pricing" class="nav-cta">Apply Now</a></li>
   </ul>
+  <button class="ham" id="hamBtn" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- Mobile / Tablet Drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="ham open" onclick="toggleNav()" style="position:absolute;top:20px;right:20px;">
+    <span></span><span></span><span></span>
+  </button>
+  <a href="#tracks"   onclick="toggleNav()">Tracks</a>
+  <a href="#pricing"  onclick="toggleNav()">Pricing</a>
+  <a href="#rewards"  onclick="toggleNav()" class="gold-link">&#127942; Win &#8377;5,000</a>
+  <a href="#benefits" onclick="toggleNav()">Benefits</a>
+  <a href="#how"      onclick="toggleNav()">How It Works</a>
+  <a href="#pricing"  onclick="toggleNav()" class="nav-cta">Apply Now</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -635,6 +669,14 @@ function goToStep2(){
 
 // ✅ Apps Script Web App URL
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbws55zt7nUTS0SE5ZRwOtJKOTSCQCKvqoU5phnHIMpajdXyuF6MfNDRTYMaAJTr23IT/exec';
+
+function toggleNav(){
+  const btn    = document.getElementById('hamBtn');
+  const drawer = document.getElementById('navDrawer');
+  btn.classList.toggle('open');
+  drawer.classList.toggle('open');
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+}
 
 function submitEnrollment(){
   const upiRef = document.getElementById('upiRef').value.trim();
