@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GeeksForce — Tech Internships for Graduates</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--green:#00ff88;--green-dim:#00cc6a;--green-dark:#003d1f;--black:#050a05;--card:#0d180d;--border:rgba(0,255,136,0.15);--text:#c8e6c9;--muted:#557755;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:12px;height:12px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--green);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0.5;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(5,10,5,0.95),transparent);backdrop-filter:blur(10px);}
+.logo{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--green);}
+.logo span{color:var(--text);}
+nav ul{display:flex;gap:36px;list-style:none;}
+nav a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+nav a:hover{color:var(--green);}
+.nav-cta{background:var(--green)!important;color:var(--black)!important;padding:8px 20px;border-radius:4px;font-weight:700!important;}
+section{position:relative;z-index:1;}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden;}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,0.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.15);}}
+.hero-tag{display:inline-block;border:1px solid var(--green);color:var(--green);font-family:'Space Mono',monospace;font-size:0.75rem;padding:6px 16px;border-radius:100px;margin-bottom:28px;letter-spacing:2px;animation:fadeUp 0.6s ease both;}
+h1{font-size:clamp(2.8rem,7vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-2px;animation:fadeUp 0.7s 0.1s ease both;}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--green),#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin:24px auto 40px;line-height:1.7;animation:fadeUp 0.7s 0.2s ease both;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both;}
+.btn-primary{background:var(--green);color:var(--black);font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;padding:14px 32px;border:none;border-radius:6px;cursor:none;transition:box-shadow 0.25s,transform 0.2s;}
+.btn-primary:hover{box-shadow:0 0 30px rgba(0,255,136,0.5);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--green);font-family:'Syne',sans-serif;font-weight:600;font-size:0.95rem;padding:14px 32px;border:1.5px solid var(--green);border-radius:6px;cursor:none;transition:background 0.2s;}
+.btn-outline:hover{background:rgba(0,255,136,0.08);}
+.tech-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:48px;animation:fadeUp 0.7s 0.4s ease both;}
+.tech-tag{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 14px;border:1px solid var(--border);border-radius:100px;color:var(--muted);transition:all 0.2s;}
+.tech-tag:hover{border-color:var(--green);color:var(--green);}
+.stats-strip{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;padding:48px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(0,255,136,0.02);position:relative;z-index:1;}
+.stat{text-align:center;}
+.stat-num{font-size:2.2rem;font-weight:800;color:var(--green);display:block;font-family:'Space Mono',monospace;}
+.stat-label{font-size:0.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+#tracks{padding:100px 40px;max-width:1100px;margin:0 auto;}
+.section-label{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:48px;}
+h2 span{color:var(--green);}
+.tracks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.track-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 24px;transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+.track-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity 0.3s;}
+.track-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,255,136,0.1);}
+.track-card:hover::before{opacity:1;}
+.track-icon{font-size:2rem;margin-bottom:12px;display:block;}
+.track-name{font-weight:700;font-size:1rem;color:#fff;margin-bottom:6px;}
+.track-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+#pricing{padding:100px 40px;}
+.pricing-header{text-align:center;max-width:600px;margin:0 auto 64px;}
+.pricing-tabs{display:flex;gap:8px;justify-content:center;background:var(--card);border:1px solid var(--border);padding:6px;border-radius:8px;width:fit-content;margin:0 auto 48px;}
+.tab-btn{padding:8px 28px;border:none;border-radius:6px;font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;cursor:none;transition:all 0.2s;background:transparent;color:var(--muted);}
+.tab-btn.active{background:var(--green);color:var(--black);}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:680px;margin:0 auto;}
+.plan-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 32px;position:relative;transition:transform 0.3s,box-shadow 0.3s;}
+.plan-card.premium{border-color:var(--green);background:linear-gradient(135deg,#0a1a0a,#0d200d);box-shadow:0 0 40px rgba(0,255,136,0.1);}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,255,136,0.12);}
+.plan-badge{position:absolute;top:-12px;right:24px;background:var(--green);color:var(--black);font-size:0.7rem;font-weight:700;padding:4px 14px;border-radius:100px;letter-spacing:1px;}
+.plan-name{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:12px;}
+.plan-price{font-family:'Space Mono',monospace;font-size:2.8rem;font-weight:700;color:#fff;line-height:1;}
+.plan-price sup{font-size:1rem;vertical-align:top;margin-top:6px;color:var(--green);}
+.plan-price span{font-size:0.9rem;color:var(--muted);font-weight:400;}
+.plan-divider{border:none;border-top:1px solid var(--border);margin:24px 0;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.plan-features li{font-size:0.88rem;display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;font-family:'Space Mono',monospace;}
+.plan-features li.extra::before{content:'★';color:#ffd700;}
+.plan-btn{width:100%;padding:13px;border:1.5px solid var(--green);border-radius:8px;background:transparent;color:var(--green);font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;cursor:none;letter-spacing:0.5px;transition:all 0.2s;}
+.plan-btn.filled{background:var(--green);color:var(--black);}
+.plan-btn:hover{background:var(--green);color:var(--black);box-shadow:0 0 24px rgba(0,255,136,0.3);}
+.pricing-panel{display:none;}
+.pricing-panel.active{display:block;}
+#benefits{padding:100px 40px;background:rgba(0,255,136,0.015);}
+.benefits-inner{max-width:1000px;margin:0 auto;}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+.benefit-card{padding:28px 24px;border-radius:12px;border:1px solid var(--border);background:var(--card);transition:border-color 0.3s;}
+.benefit-card:hover{border-color:rgba(0,255,136,0.4);}
+.benefit-icon{font-size:1.8rem;margin-bottom:12px;}
+.benefit-title{font-weight:700;color:#fff;margin-bottom:6px;}
+.benefit-desc{font-size:0.83rem;color:var(--muted);line-height:1.7;}
+#how{padding:100px 40px;max-width:800px;margin:0 auto;}
+.steps{display:flex;flex-direction:column;}
+.step{display:flex;gap:24px;padding-bottom:40px;}
+.step:last-child{padding-bottom:0;}
+.step-line{display:flex;flex-direction:column;align-items:center;}
+.step-num{width:44px;height:44px;border-radius:50%;border:2px solid var(--green);background:var(--black);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:0.85rem;font-weight:700;color:var(--green);flex-shrink:0;}
+.step-connector{width:1px;flex:1;background:linear-gradient(to bottom,var(--green),transparent);margin-top:4px;}
+.step:last-child .step-connector{display:none;}
+.step-content{padding-top:10px;}
+.step-title{font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:6px;}
+.step-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+#cta{padding:100px 40px;text-align:center;position:relative;overflow:hidden;}
+.cta-glow{position:absolute;width:500px;height:300px;background:radial-gradient(ellipse,rgba(0,255,136,0.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+#cta h2{font-size:clamp(2rem,5vw,3.5rem);max-width:700px;margin:0 auto 20px;}
+#cta p{color:var(--muted);max-width:500px;margin:0 auto 36px;}
+footer{padding:32px 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;position:relative;z-index:1;}
+footer p{font-size:0.8rem;color:var(--muted);font-family:'Space Mono',monospace;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--green);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--green-dark);border-radius:4px;}
+
+/* MODAL */
+.pay-overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,10,5,0.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.pay-overlay.open{opacity:1;pointer-events:all;}
+.pay-modal{background:var(--card);border:1px solid var(--green);border-radius:20px;padding:32px 28px;max-width:460px;width:100%;position:relative;box-shadow:0 0 60px rgba(0,255,136,0.15);transform:translateY(20px) scale(0.97);transition:transform 0.3s;max-height:90vh;overflow-y:auto;}
+.pay-overlay.open .pay-modal{transform:translateY(0) scale(1);}
+.pay-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:none;line-height:1;transition:color 0.2s;}
+.pay-close:hover{color:var(--green);}
+.step-indicator{display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.si-step{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:0.65rem;color:var(--muted);font-family:'Space Mono',monospace;transition:color 0.3s;}
+.si-step span{width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;transition:all 0.3s;color:var(--muted);}
+.si-step.active span{border-color:var(--green);color:var(--green);background:rgba(0,255,136,0.1);}
+.si-step.active{color:var(--green);}
+.si-step.done span{border-color:var(--green);background:var(--green);color:var(--black);}
+.si-line{flex:1;height:1px;background:var(--border);min-width:20px;margin:0 6px 16px;}
+.pay-header{text-align:center;margin-bottom:16px;}
+.pay-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);border:1px solid var(--border);padding:3px 10px;border-radius:100px;margin-bottom:8px;}
+.pay-header h3{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px;}
+.pay-amount{font-family:'Space Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--green);line-height:1;margin-bottom:6px;}
+.pay-sub{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+.enroll-form{display:flex;flex-direction:column;gap:10px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-group{display:flex;flex-direction:column;gap:4px;}
+.form-group label{font-size:0.68rem;color:var(--muted);letter-spacing:0.5px;font-family:'Space Mono',monospace;}
+.form-group input,.form-group select{background:rgba(0,255,136,0.04);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-family:'Syne',sans-serif;font-size:0.83rem;outline:none;transition:border-color 0.2s;cursor:none;width:100%;}
+.form-group input:focus,.form-group select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,255,136,0.08);}
+.form-group select option{background:var(--card);color:var(--text);}
+.form-error{color:#ff6b6b;font-size:0.75rem;min-height:14px;text-align:center;margin-top:2px;}
+.pay-qr-wrap{display:flex;justify-content:center;margin:10px 0;}
+.pay-qr-placeholder{background:#080f08;border:1.5px dashed rgba(0,255,136,0.3);border-radius:12px;padding:14px;text-align:center;}
+.qr-placeholder-label{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--muted);margin-top:6px;letter-spacing:1px;}
+.upload-zone{border:2px dashed rgba(0,255,136,0.3);border-radius:10px;padding:14px;text-align:center;cursor:none;transition:border-color 0.2s,background 0.2s;background:rgba(0,255,136,0.02);margin:8px 0;min-height:80px;display:flex;align-items:center;justify-content:center;}
+.upload-zone:hover{border-color:var(--green);background:rgba(0,255,136,0.05);}
+.pay-steps{display:flex;justify-content:space-between;gap:6px;margin:10px 0;}
+.pay-step{flex:1;text-align:center;font-size:0.7rem;color:var(--muted);line-height:1.4;}
+.pay-step span{display:block;width:22px;height:22px;background:rgba(0,255,136,0.1);border:1px solid var(--green);border-radius:50%;line-height:22px;font-size:0.65rem;font-family:'Space Mono',monospace;color:var(--green);margin:0 auto 4px;}
+.success-card{background:rgba(0,255,136,0.05);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;}
+.success-row{display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.success-row:last-child{border-bottom:none;padding-bottom:0;}
+.success-row span{color:var(--muted);font-family:'Space Mono',monospace;font-size:0.68rem;}
+.success-row strong{color:#fff;font-size:0.83rem;text-align:right;}
+.download-btn{width:100%;padding:13px;background:var(--green);color:var(--black);border:none;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:none;margin-top:14px;transition:box-shadow 0.2s;letter-spacing:0.3px;}
+.download-btn:hover{box-shadow:0 0 24px rgba(0,255,136,0.4);}
+.info-note{background:rgba(0,255,136,0.05);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:0.75rem;color:var(--muted);line-height:1.6;margin-top:10px;text-align:center;}
+.info-note strong{color:var(--green);}
+
+@media(max-width:600px){
+  nav ul{display:none;}
+  nav{padding:16px 20px;}
+  #tracks,#pricing,#benefits,#how,#cta{padding:60px 16px;}
+  .stats-strip{gap:28px;padding:32px 16px;}
+  footer{flex-direction:column;text-align:center;}
+  .form-row{grid-template-columns:1fr;}
+  .pay-modal{padding:24px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Geeks<span>Force</span></div>
+  <ul>
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-tag">🚀 Internships for Fresh Graduates</div>
+    <h1>Launch Your <em>Tech Career</em><br/>with GeeksForce</h1>
+    <p class="hero-sub">Real internship experience in Frontend, Backend, AI/ML, Mobile &amp; more — guided learning, industry-recognized certificates, and mentorship that opens doors.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Plans →</button>
+      <button class="btn-outline" onclick="document.getElementById('tracks').scrollIntoView({behavior:'smooth'})">Explore Tracks</button>
+    </div>
+    <div class="tech-tags">
+      <span class="tech-tag">React / Next.js</span><span class="tech-tag">Node.js</span>
+      <span class="tech-tag">Python</span><span class="tech-tag">AI &amp; ML</span>
+      <span class="tech-tag">Flutter</span><span class="tech-tag">React Native</span>
+      <span class="tech-tag">Django</span><span class="tech-tag">Data Science</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat"><span class="stat-num" data-target="500">0</span><span class="stat-label">Interns Placed</span></div>
+  <div class="stat"><span class="stat-num" data-target="5">0</span><span class="stat-label">Tech Tracks</span></div>
+  <div class="stat"><span class="stat-num" data-target="2">0</span><span class="stat-label">Duration Options</span></div>
+  <div class="stat"><span class="stat-num">₹59</span><span class="stat-label">Starting At</span></div>
+</div>
+
+<!-- TRACKS -->
+<section id="tracks">
+  <div class="reveal"><p class="section-label">// What You'll Learn</p><h2>Choose Your <span>Track</span></h2></div>
+  <div class="tracks-grid">
+    <div class="track-card reveal"><span class="track-icon">🌐</span><div class="track-name">Frontend Development</div><div class="track-desc">HTML, CSS, JavaScript, React, Next.js — build stunning user interfaces from scratch.</div></div>
+    <div class="track-card reveal"><span class="track-icon">⚙️</span><div class="track-name">Backend Development</div><div class="track-desc">Node.js, Express, Django, REST APIs, databases — power the logic behind apps.</div></div>
+    <div class="track-card reveal"><span class="track-icon">🤖</span><div class="track-name">AI &amp; Machine Learning</div><div class="track-desc">Python, ML models, scikit-learn, deep learning basics — step into the future of tech.</div></div>
+    <div class="track-card reveal"><span class="track-icon">📱</span><div class="track-name">Mobile Development</div><div class="track-desc">Flutter &amp; React Native — build cross-platform mobile apps for Android &amp; iOS.</div></div>
+    <div class="track-card reveal"><span class="track-icon">🗄️</span><div class="track-name">Data Science</div><div class="track-desc">Data analysis, visualization, Pandas, NumPy, and storytelling with data.</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <p class="section-label">// Affordable for Everyone</p>
+    <h2>Simple <span>Pricing</span></h2>
+    <p style="color:var(--muted);margin-top:12px;font-size:0.95rem;">Structured internship. Real credentials. Zero compromise.</p>
+  </div>
+  <div class="pricing-tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('m1',this)">1 Month</button>
+    <button class="tab-btn" onclick="switchTab('m3',this)">3 Months</button>
+  </div>
+  <div class="pricing-panel active" id="m1">
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <p class="plan-name">Normal</p>
+        <div class="plan-price"><sup>₹</sup>59<span>/month</span></div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li>Official Offer Letter</li><li>Completion Certificate</li>
+          <li>Curated Learning Materials</li><li>Video Courses &amp; Resources</li>
+          <li>Clearing Books &amp; Study Guides</li><li>Mentorship Throughout</li>
+        </ul>
+        <button class="plan-btn" onclick="openPayment('1 Month — Normal','59')">Get Started</button>
+      </div>
+      <div class="plan-card premium reveal">
+        <div class="plan-badge">★ POPULAR</div>
+        <p class="plan-name">Premium</p>
+        <div class="plan-price"><sup>₹</sup>99<span>/month</span></div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li>Everything in Normal</li>
+          <li class="extra">LinkedIn Post by GeeksForce</li>
+          <li class="extra">Recommendation Letter</li>
+          <li class="extra">Priority Mentor Support</li>
+          <li class="extra">Performance Review Report</li>
+        </ul>
+        <button class="plan-btn filled" onclick="openPayment('1 Month — Premium','99')">Get Started</button>
+      </div>
+    </div>
+  </div>
+  <div class="pricing-panel" id="m3">
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <p class="plan-name">Normal</p>
+        <div class="plan-price"><sup>₹</sup>199<span>/3 months</span></div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li>Official Offer Letter</li><li>Completion Certificate</li>
+          <li>Curated Learning Materials</li><li>Video Courses &amp; Resources</li>
+          <li>Clearing Books &amp; Study Guides</li><li>Mentorship Throughout</li>
+          <li>Extended Project Work</li>
+        </ul>
+        <button class="plan-btn" onclick="openPayment('3 Months — Normal','199')">Get Started</button>
+      </div>
+      <div class="plan-card premium reveal">
+        <div class="plan-badge">★ BEST VALUE</div>
+        <p class="plan-name">Premium</p>
+        <div class="plan-price"><sup>₹</sup>259<span>/3 months</span></div>
+        <hr class="plan-divider"/>
+        <ul class="plan-features">
+          <li>Everything in Normal</li>
+          <li class="extra">LinkedIn Post by GeeksForce</li>
+          <li class="extra">Recommendation Letter</li>
+          <li class="extra">Priority Mentor Support</li>
+          <li class="extra">Performance Review Report</li>
+          <li class="extra">Career Guidance Session</li>
+        </ul>
+        <button class="plan-btn filled" onclick="openPayment('3 Months — Premium','259')">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="benefits-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:48px;"><p class="section-label">// What's Included</p><h2>Everything You <span>Need</span></h2></div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal"><div class="benefit-icon">📄</div><div class="benefit-title">Offer Letter</div><div class="benefit-desc">Receive an official offer letter on joining — valid for your resume and job applications.</div></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🏆</div><div class="benefit-title">Verified Certificate</div><div class="benefit-desc">Industry-recognized completion certificate upon finishing your internship track.</div></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">📚</div><div class="benefit-title">Learning Materials</div><div class="benefit-desc">Handpicked courses, clearing books, and structured guides tailored to your track.</div></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🧑‍💻</div><div class="benefit-title">Expert Mentorship</div><div class="benefit-desc">Guided mentorship throughout your internship — never feel stuck or alone.</div></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🌟</div><div class="benefit-title">LinkedIn Recognition</div><div class="benefit-desc">Premium interns get featured in a LinkedIn post — boosting professional visibility.</div></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">✉️</div><div class="benefit-title">Recommendation Letter</div><div class="benefit-desc">Top-performing premium interns receive a personalized recommendation letter.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal" style="margin-bottom:48px;"><p class="section-label">// The Process</p><h2>How It <span>Works</span></h2></div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-line"><div class="step-num">01</div><div class="step-connector"></div></div><div class="step-content"><div class="step-title">Fill Enrollment Form</div><div class="step-desc">Choose your plan, fill your details — name, college, track and more.</div></div></div>
+    <div class="step reveal"><div class="step-line"><div class="step-num">02</div><div class="step-connector"></div></div><div class="step-content"><div class="step-title">Pay &amp; Enter UPI Ref No</div><div class="step-desc">Scan the QR code, pay via UPI and enter your UPI transaction reference number.</div></div></div>
+    <div class="step reveal"><div class="step-line"><div class="step-num">03</div><div class="step-connector"></div></div><div class="step-content"><div class="step-title">Download Your Data File</div><div class="step-desc">A pre-filled Excel row downloads automatically — you paste it into your master tracker.</div></div></div>
+    <div class="step reveal"><div class="step-line"><div class="step-num">04</div><div class="step-connector"></div></div><div class="step-content"><div class="step-title">Get Offer Letter &amp; Learn</div><div class="step-desc">After verification, receive your offer letter within 24 hours and start your track.</div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="reveal">
+    <p class="section-label">// Start Today</p>
+    <h2>Your Tech Career Starts at <span style="color:var(--green)">₹59</span></h2>
+    <p>No excuses. No barriers. Just skills, certificates, and a community to back you up.</p>
+    <button class="btn-primary" style="font-size:1rem;padding:16px 40px;" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Plans &amp; Apply →</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 GeeksForce. Built for graduates, by engineers.</p>
+  <div class="footer-links"><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Contact</a></div>
+</footer>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div id="payModal" class="pay-overlay" onclick="outsideClick(event)">
+  <div class="pay-modal" id="payModalBox">
+    <button class="pay-close" onclick="closePayment()">✕</button>
+
+    <!-- Step indicator -->
+    <div class="step-indicator">
+      <div class="si-step active" id="si1"><span>1</span><small>Details</small></div>
+      <div class="si-line"></div>
+      <div class="si-step" id="si2"><span>2</span><small>Payment</small></div>
+      <div class="si-line"></div>
+      <div class="si-step" id="si3"><span>3</span><small>Done</small></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="mstep1">
+      <div class="pay-header">
+        <div class="pay-tag">Step 1 of 3 — Your Details</div>
+        <h3 id="payPlan">1 Month — Normal</h3>
+        <div class="pay-amount">₹<span id="payAmount">59</span></div>
+      </div>
+      <div class="enroll-form">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="f_name" placeholder="Riya Sharma"/></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="f_email" placeholder="you@gmail.com"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone *</label><input type="tel" id="f_phone" placeholder="9876543210" maxlength="10"/></div>
+          <div class="form-group"><label>College / University *</label><input type="text" id="f_college" placeholder="VIT Vellore"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Degree &amp; Branch *</label><input type="text" id="f_degree" placeholder="B.Tech CSE"/></div>
+          <div class="form-group"><label>Graduation Year *</label><input type="number" id="f_year" placeholder="2025" min="2023" max="2030"/></div>
+        </div>
+        <div class="form-group">
+          <label>Tech Track *</label>
+          <select id="f_track">
+            <option value="">— Select Track —</option>
+            <option>Frontend Dev</option><option>Backend Dev</option>
+            <option>AI &amp; ML</option><option>Mobile Dev</option><option>Data Science</option>
+          </select>
+        </div>
+        <div class="form-error" id="formError"></div>
+        <button class="plan-btn filled" style="width:100%;margin-top:8px;" onclick="goToStep2()">Continue to Payment →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="mstep2" style="display:none">
+      <div class="pay-header">
+        <div class="pay-tag">Step 2 of 3 — Pay &amp; Confirm</div>
+        <h3 id="payPlan2">1 Month — Normal</h3>
+        <div class="pay-amount">₹<span id="payAmount2">59</span></div>
+        <p class="pay-sub">Scan using PhonePe, GPay, Paytm or any UPI app</p>
+      </div>
+      <div class="pay-qr-wrap">
+        <div class="pay-qr-placeholder">
+          <!-- ✏️ REPLACE the SVG below with: <img src="your-qr.png" style="width:150px;height:150px;border-radius:8px;display:block;"/> -->
+          <svg width="150" height="150" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="50" height="50" rx="4" fill="none" stroke="#00ff88" stroke-width="4"/>
+            <rect x="20" y="20" width="30" height="30" rx="2" fill="#00ff88" opacity="0.85"/>
+            <rect x="100" y="10" width="50" height="50" rx="4" fill="none" stroke="#00ff88" stroke-width="4"/>
+            <rect x="110" y="20" width="30" height="30" rx="2" fill="#00ff88" opacity="0.85"/>
+            <rect x="10" y="100" width="50" height="50" rx="4" fill="none" stroke="#00ff88" stroke-width="4"/>
+            <rect x="20" y="110" width="30" height="30" rx="2" fill="#00ff88" opacity="0.85"/>
+            <rect x="75" y="10" width="8" height="8" rx="1" fill="#00ff88" opacity="0.7"/>
+            <rect x="87" y="22" width="8" height="8" rx="1" fill="#00ff88" opacity="0.9"/>
+            <rect x="75" y="34" width="8" height="8" rx="1" fill="#00ff88" opacity="0.6"/>
+            <rect x="34" y="75" width="8" height="8" rx="1" fill="#00ff88" opacity="0.9"/>
+            <rect x="58" y="75" width="8" height="8" rx="1" fill="#00ff88" opacity="0.7"/>
+            <rect x="82" y="75" width="8" height="8" rx="1" fill="#00ff88" opacity="0.8"/>
+            <rect x="106" y="75" width="8" height="8" rx="1" fill="#00ff88" opacity="0.9"/>
+            <rect x="70" y="90" width="8" height="8" rx="1" fill="#00ff88" opacity="0.9"/>
+            <rect x="94" y="105" width="8" height="8" rx="1" fill="#00ff88" opacity="0.5"/>
+            <rect x="118" y="115" width="8" height="8" rx="1" fill="#00ff88" opacity="0.8"/>
+            <rect x="70" y="130" width="8" height="8" rx="1" fill="#00ff88" opacity="0.7"/>
+            <rect x="66" y="66" width="28" height="28" rx="4" fill="#050a05" stroke="#00ff88" stroke-width="1.5"/>
+            <text x="80" y="85" text-anchor="middle" fill="#00ff88" font-size="14" font-weight="bold" font-family="monospace">G</text>
+          </svg>
+          <div class="qr-placeholder-label">📲 Scan to Pay</div>
+        </div>
+      </div>
+      <div class="pay-steps">
+        <div class="pay-step"><span>1</span>Open UPI app</div>
+        <div class="pay-step"><span>2</span>Scan &amp; pay ₹<b id="payAmountStep">59</b></div>
+        <div class="pay-step"><span>3</span>Enter UPI Ref No</div>
+      </div>
+      <div class="form-group" style="margin:10px 0;">
+        <label>UPI Transaction / Reference Number *</label>
+        <input type="text" id="upiRef" placeholder="e.g. 407123456789" style="font-family:'Space Mono',monospace;letter-spacing:1px;font-size:0.9rem;"/>
+        <div style="font-size:0.68rem;color:var(--muted);margin-top:4px;">Find this in your UPI app under transaction details</div>
+      </div>
+      <div class="form-error" id="payError"></div>
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <button class="plan-btn" style="flex:0.5;" onclick="goToModalStep(1)">← Back</button>
+        <button class="plan-btn filled" style="flex:1;" onclick="submitEnrollment()">Submit Enrollment ✓</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="mstep3" style="display:none;text-align:center;padding:10px 0;">
+      <div style="font-size:3rem;margin-bottom:10px;">🎉</div>
+      <h3 style="font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:8px;">You're Enrolled!</h3>
+      <p style="color:var(--muted);font-size:0.84rem;line-height:1.7;margin-bottom:14px;">
+        Thank you for joining <strong style="color:var(--green)">GeeksForce</strong>!<br/>
+        We'll verify your payment and send your<br/><strong style="color:#fff;">Offer Letter within 24 hours.</strong>
+      </p>
+      <div class="success-card">
+        <div class="success-row"><span>Plan</span><strong id="s_plan"></strong></div>
+        <div class="success-row"><span>Name</span><strong id="s_name"></strong></div>
+        <div class="success-row"><span>Email</span><strong id="s_email"></strong></div>
+        <div class="success-row"><span>Track</span><strong id="s_track"></strong></div>
+        <div class="success-row"><span>Amount</span><strong id="s_amount" style="color:var(--green)"></strong></div>
+        <div class="success-row"><span>UPI Ref No</span><strong id="s_upi" style="color:var(--green)"></strong></div>
+      </div>
+      <button class="download-btn" style="display:none" onclick="downloadExcelRow()">
+        📥 Download Registration Excel Row
+      </button>
+      <div class="info-note">
+        <strong>Data auto-saved to GeeksForce Google Sheet.</strong><br/>Your offer letter will arrive within 24 hours.
+      </div>
+      <button class="plan-btn" style="width:100%;margin-top:12px;" onclick="closePayment()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Counter
+function animateCounter(el){const t=parseInt(el.dataset.target);if(!t)return;let c=0;const s=Math.ceil(t/40),tm=setInterval(()=>{c=Math.min(c+s,t);el.textContent=c+(t>10?'+':'');if(c>=t)clearInterval(tm);},40);}
+const sObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(animateCounter);sObs.unobserve(e.target);}});},{threshold:0.5});
+const strip=document.querySelector('.stats-strip');if(strip)sObs.observe(strip);
+
+// Tab switch
+function switchTab(id,btn){
+  document.querySelectorAll('.pricing-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Modal
+let cPlan='',cAmount='';
+
+function openPayment(plan,amount){
+  cPlan=plan; cAmount=amount;
+  document.getElementById('payPlan').textContent=plan;
+  document.getElementById('payAmount').textContent=amount;
+  document.getElementById('payPlan2').textContent=plan;
+  document.getElementById('payAmount2').textContent=amount;
+  document.getElementById('payAmountStep').textContent=amount;
+  goToModalStep(1);
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function outsideClick(e){if(e.target.id==='payModal')closePayment();}
+
+function closePayment(){
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow='';
+  ['f_name','f_email','f_phone','f_college','f_degree','f_year'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f_track').value='';
+  document.getElementById('formError').textContent='';
+  document.getElementById('payError').textContent='';
+  document.getElementById('upiRef').value='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePayment();});
+
+function goToModalStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('mstep'+i).style.display=(i===n)?'block':'none';
+    const si=document.getElementById('si'+i);
+    si.className='si-step'+(i<=n?' active':'')+(i<n?' done':'');
+  });
+  document.getElementById('payModalBox').scrollTop=0;
+}
+
+function goToStep2(){
+  const fields=[
+    {id:'f_name',label:'Full Name'},{id:'f_email',label:'Email'},
+    {id:'f_phone',label:'Phone'},{id:'f_college',label:'College'},
+    {id:'f_degree',label:'Degree & Branch'},{id:'f_year',label:'Graduation Year'},
+    {id:'f_track',label:'Tech Track'},
+  ];
+  for(const f of fields){
+    if(!document.getElementById(f.id).value.trim()){
+      document.getElementById('formError').textContent=f.label+' is required.';
+      document.getElementById(f.id).focus();
+      return;
+    }
+  }
+  if(!/^[6-9]\d{9}$/.test(document.getElementById('f_phone').value)){
+    document.getElementById('formError').textContent='Enter a valid 10-digit Indian mobile number.';
+    document.getElementById('f_phone').focus();
+    return;
+  }
+  document.getElementById('formError').textContent='';
+  goToModalStep(2);
+}
+
+
+// ✅ Apps Script Web App URL
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVS3asD6GpZ5O_A2tHSu38Cf3BfGQK1GzBakQai62BzQcZK2Dn2Nb1FnLTBt0jVilE/exec';
+
+function submitEnrollment(){
+  const upiRef = document.getElementById('upiRef').value.trim();
+  if(!upiRef){
+    document.getElementById('payError').textContent='Please enter your UPI Transaction Reference Number.';
+    document.getElementById('upiRef').focus();
+    return;
+  }
+  document.getElementById('payError').textContent='';
+  const btn = document.querySelector('#mstep2 .plan-btn.filled');
+  btn.textContent='⏳ Submitting...';
+  btn.disabled = true;
+
+  const now     = new Date();
+  const dateStr = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const parts   = cPlan.includes('—') ? cPlan.split('—') : cPlan.split('-');
+
+  const fields = {
+    submissionDate : dateStr,
+    fullName       : document.getElementById('f_name').value,
+    email          : document.getElementById('f_email').value,
+    phone          : document.getElementById('f_phone').value,
+    college        : document.getElementById('f_college').value,
+    degree         : document.getElementById('f_degree').value,
+    gradYear       : document.getElementById('f_year').value,
+    track          : document.getElementById('f_track').value,
+    duration       : (parts[0]||'1 Month').trim(),
+    plan           : (parts[1]||'Normal').trim(),
+    amount         : cAmount,
+    upiRef         : upiRef
+  };
+
+  fetch(SCRIPT_URL, {
+    method  : 'POST',
+    mode    : 'no-cors',
+    headers : { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body    : new URLSearchParams(fields).toString()
+  })
+  .then(function(){
+    document.getElementById('s_plan').textContent   = cPlan;
+    document.getElementById('s_name').textContent   = fields.fullName;
+    document.getElementById('s_email').textContent  = fields.email;
+    document.getElementById('s_track').textContent  = fields.track;
+    document.getElementById('s_amount').textContent = '₹' + cAmount;
+    document.getElementById('s_upi').textContent    = upiRef;
+    goToModalStep(3);
+  })
+  .catch(function(err){
+    document.getElementById('payError').textContent = 'Submission failed: ' + err.message;
+  })
+  .finally(function(){
+    btn.textContent = 'Submit Enrollment ✓';
+    btn.disabled    = false;
+  });
+}
+
+</script>
+</body>
+</html>
